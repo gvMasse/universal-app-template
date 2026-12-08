@@ -1,0 +1,31 @@
+{
+  "name": "@app/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./shared": "./src/shared.ts",
+    "./constants": "./src/constants/app.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun --env-file=../../config/.env vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@app/db": "workspace:*",
+    "@trpc/client": "~11.32.2",
+    "@trpc/server": "~11.32.2",
+    "drizzle-orm": "~0.45.4",
+    "postgres": "~4.1.1",
+    "superjson": "~2.2.7",
+    "zod": "~4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "~1.4.5",
+    "typescript": "~6.0.3",
+    "vitest": "~5.1.2"
+  }
+}
