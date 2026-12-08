@@ -1,0 +1,40 @@
+{
+  "name": "@app/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "VITE_API_URL=http://localhost:3200 electron-vite build && playwright test"
+  },
+  "dependencies": {
+    "@app/api": "workspace:*",
+    "@app/theme": "workspace:*",
+    "@tanstack/react-query": "~5.108.4",
+    "@trpc/client": "~11.32.2",
+    "@trpc/tanstack-react-query": "~11.32.2",
+    "react": "~19.3.0",
+    "react-dom": "~19.3.0",
+    "superjson": "~2.2.7",
+    "zod": "~4.6.7"
+  },
+  "devDependencies": {
+    "@app/db": "workspace:*",
+    "@playwright/test": "~1.65.1",
+    "@types/node": "~24",
+    "@types/react": "~19",
+    "@types/react-dom": "~19",
+    "@vitejs/plugin-react": "~6.3.1",
+    "electron": "~45.6.1",
+    "electron-vite": "~6.0.0",
+    "eslint": "~9.39.5",
+    "typescript": "~6.0.3",
+    "vite": "~8.4.0",
+    "vitest": "~5.1.2"
+  }
+}
