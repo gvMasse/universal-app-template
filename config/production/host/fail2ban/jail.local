@@ -1,0 +1,17 @@
+# Copy to /etc/fail2ban/jail.local then: systemctl restart fail2ban
+[DEFAULT]
+bantime = 1h
+bantime.increment = true
+findtime = 10m
+maxretry = 5
+
+[sshd]
+enabled = true
+
+# Clients that keep hitting nginx's rate limits. Traffic to containers goes through the
+# DOCKER-USER chain, not INPUT, so the ban has to be placed there.
+[nginx-limit-req]
+enabled = true
+logpath = /var/log/app/nginx/error.log
+chain = DOCKER-USER
+maxretry = 20

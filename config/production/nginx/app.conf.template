@@ -1,0 +1,106 @@
+# ${DOMAIN} is filled in by the nginx image at start; nginx's own $variables are left alone.
+
+server_tokens off;
+client_max_body_size 4m;
+client_body_timeout 10s;
+client_header_timeout 10s;
+send_timeout 15s;
+
+map $request_method $login_post {
+  POST $binary_remote_addr;
+  default '';
+}
+
+limit_req_zone $binary_remote_addr zone=api:10m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=auth:10m rate=30r/m;
+limit_req_zone $login_post zone=admin_login:10m rate=10r/m;
+limit_conn_zone $binary_remote_addr zone=conn:10m;
+limit_req_status 429;
+limit_conn_status 429;
+
+upstream web {
+  server web:3000;
+  keapplive 16;
+}
+
+server {
+  listen 80 default_server;
+  listen [::]:80 default_server;
+  server_name _;
+
+  location /.well-known/acme-challenge/ {
+    root /var/www/certbot;
+  }
+
+  location / {
+    return 301 https://${DOMAIN}$request_uri;
+  }
+}
+
+server {
+  listen 443 ssl default_server;
+  listen [::]:443 ssl default_server;
+  server_name _;
+  ssl_reject_handshake on;
+}
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  http2 on;
+  server_name ${DOMAIN};
+
+  ssl_certificate /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+  ssl_prefer_server_ciphers off;
+  ssl_session_cache shared:TLS:10m;
+  ssl_session_timeout 1d;
+  ssl_session_tickets off;
+
+  add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
+
+  keapplive_timeout 15s;
+  limit_conn conn 30;
+
+  proxy_http_version 1.1;
+  proxy_set_header Connection '';
+  proxy_set_header Host $host;
+  # Overwrite, never append: the app trusts the first X-Forwarded-For entry as the client ip.
+  proxy_set_header X-Forwarded-For $remote_addr;
+  proxy_set_header X-Real-IP $remote_addr;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_read_timeout 30s;
+
+  location ~ /\.(?!well-known) {
+    deny all;
+  }
+
+  location ~ ^/api/trpc/[^?]*auth\.(login|register) {
+    limit_req zone=auth burst=10 nodelay;
+    proxy_pass http://web;
+  }
+
+  location /api/ {
+    limit_req zone=api burst=40 nodelay;
+    proxy_pass http://web;
+  }
+
+  location = /admin/login {
+    include /etc/nginx/admin-allowlist.conf;
+    limit_req zone=admin_login burst=5 nodelay;
+    proxy_pass http://web;
+  }
+
+  location /admin {
+    include /etc/nginx/admin-allowlist.conf;
+    limit_req zone=api burst=40 nodelay;
+    proxy_pass http://web;
+  }
+
+  location / {
+    limit_req zone=api burst=40 nodelay;
+    proxy_pass http://web;
+  }
+}

@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: app-postgres
+    ports:
+      - '5434:5432'
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    volumes:
+      - app-pg:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app']
+      interval: 2s
+      retries: 20
+  mailpit:
+    image: axllent/mailpit:v1.34
+    container_name: app-mailpit
+    ports:
+      - '8026:8025'
+volumes:
+  app-pg:

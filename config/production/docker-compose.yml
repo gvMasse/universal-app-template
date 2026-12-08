@@ -1,0 +1,105 @@
+name: app
+
+x-hardened: &hardened
+  restart: unless-stopped
+  security_opt: ['no-new-privileges:true']
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '5' }
+
+services:
+  postgres:
+    <<: *hardened
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: app_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in config/production/.env}
+      POSTGRES_DB: app
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD in config/production/.env}
+    volumes:
+      - pg:/var/lib/postgresql
+      - ./postgres/init-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    networks: [db]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app_owner -d app']
+      interval: 5s
+      retries: 20
+
+  migrate:
+    image: app-web:${APP_VERSION:-latest}
+    build:
+      context: ../..
+      dockerfile: config/production/web.Dockerfile
+    restart: 'no'
+    security_opt: ['no-new-privileges:true']
+    command: ['bun', '/app/packages/db/scripts/migrate.ts']
+    environment:
+      DATABASE_URL: postgres://app_owner:${POSTGRES_PASSWORD}@postgres:5432/app
+    networks: [db]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  web:
+    <<: *hardened
+    image: app-web:${APP_VERSION:-latest}
+    environment:
+      DATABASE_URL: postgres://app_rw:${APP_DB_PASSWORD}@postgres:5432/app
+      MIN_APP_VERSION: ${MIN_APP_VERSION:-}
+      LATEST_APP_VERSION: ${LATEST_APP_VERSION:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      MAIL_PROVIDER: resend
+      MAIL_FROM: ${MAIL_FROM:-App <no-reply@app.example.com>}
+      RESEND_API_KEY: ${RESEND_API_KEY:?set RESEND_API_KEY in config/production/.env}
+    read_only: true
+    tmpfs: ['/tmp', '/app/apps/web/.next/cache:uid=1000,gid=1000']
+    cap_drop: [ALL]
+    networks: [db, edge]
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      start_period: 30s
+      retries: 3
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  nginx:
+    <<: *hardened
+    image: nginx:1.29-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in config/production/.env}
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./nginx/app.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./nginx/admin-allowlist.conf:/etc/nginx/admin-allowlist.conf:ro
+      - ${CERTS_DIR:-/etc/letsencrypt}:/etc/letsencrypt:ro
+      - acme:/var/www/certbot:ro
+      - ${NGINX_LOG_DIR:-/var/log/app/nginx}:/var/log/nginx
+    networks: [edge]
+    depends_on:
+      web: { condition: service_healthy }
+
+  certbot:
+    <<: *hardened
+    image: certbot/certbot:v5.1.0
+    profiles: ['tls']
+    entrypoint:
+      [
+        '/bin/sh',
+        '-c',
+        'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done'
+      ]
+    volumes:
+      - ${CERTS_DIR:-/etc/letsencrypt}:/etc/letsencrypt
+      - acme:/var/www/certbot
+
+networks:
+  db: { internal: true }
+  edge: {}
+
+volumes:
+  pg:
+  acme:
