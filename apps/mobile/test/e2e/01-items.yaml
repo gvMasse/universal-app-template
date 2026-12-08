@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: Sign in, add an item, then delete it
+tags: [smoke]
+---
+- runFlow: common/launch.yaml
+- runFlow: common/login.yaml
+- tapOn:
+    id: tab-items
+- assertVisible: 'Read the README'
+- tapOn:
+    id: item-title
+- inputText: 'Added by Maestro'
+- hideKeyboard
+- tapOn:
+    id: item-add
+- extendedWaitUntil:
+    visible: 'Added by Maestro'
+    timeout: 10000
+- tapOn:
+    id: 'item-remove-Added by Maestro'
+- extendedWaitUntil:
+    notVisible: 'Added by Maestro'
+    timeout: 10000

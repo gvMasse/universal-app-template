@@ -1,0 +1,60 @@
+appId: ${APP_ID}
+name: Sign up, confirm the e-mail, then delete the account
+# Needs Mailpit (bun run db:up) and the API started with MAIL_PROVIDER=mailpit.
+tags: [mail]
+---
+- runFlow: common/launch.yaml
+- runScript: scripts/new-email.js
+- tapOn:
+    id: tab-profile
+# iOS keeps the Keychain, so a previous run may still be signed in.
+- runFlow:
+    when:
+      visible:
+        id: logout
+    commands:
+      - tapOn:
+          id: logout
+- tapOn:
+    id: register
+- tapOn:
+    id: register-name
+- inputText: Maestro Flow
+- tapOn:
+    id: register-email
+- inputText: ${output.email}
+# Last, because iOS offers a strong password there and keeps the focus on the field.
+- tapOn:
+    id: register-password
+- inputText: password1
+- hideKeyboard
+- tapOn:
+    id: register-submit
+- extendedWaitUntil:
+    visible:
+      id: verify-code
+    timeout: 10000
+- runScript: scripts/read-code.js
+- tapOn:
+    id: verify-code
+- inputText: ${output.code}
+- tapOn:
+    id: verify-submit
+- extendedWaitUntil:
+    visible:
+      id: profile-user
+    timeout: 10000
+- assertNotVisible:
+    id: profile-unverified
+- scrollUntilVisible:
+    element:
+      id: delete-account
+    direction: DOWN
+- tapOn:
+    id: delete-account
+- tapOn: 'Delete'
+- scrollUntilVisible:
+    element:
+      id: login
+    direction: UP
+- assertVisible: 'Your account was deleted.'

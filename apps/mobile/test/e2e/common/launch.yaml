@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- openLink: 'exp://127.0.0.1:8081?__expo_disable_onboarding=1&__expo_disable_fab=1'
+- waitForAnimationToEnd:
+    timeout: 10000
+# Expo Go (not the app) can open its developer menu or its intro sheet over the app on Android.
+- runFlow:
+    when:
+      visible: Continue
+    commands:
+      - tapOn: Continue
+- runFlow:
+    when:
+      visible: Go home
+    commands:
+      - pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: tab-items
+    timeout: 60000

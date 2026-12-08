@@ -1,0 +1,33 @@
+appId: ${APP_ID}
+---
+- tapOn:
+    id: tab-profile
+- runFlow:
+    when:
+      visible:
+        id: logout
+    commands:
+      - tapOn:
+          id: logout
+- tapOn:
+    id: login
+- tapOn:
+    id: login-email
+- inputText: demo@example.com
+- tapOn:
+    id: login-password
+- inputText: demo-password-1
+- tapOn:
+    id: login-submit
+- extendedWaitUntil:
+    notVisible:
+      id: login-submit
+    timeout: 10000
+# iOS may show its own "Save Password?" sheet, which Maestro cannot see; tapping the screen title
+# dismisses it and does nothing otherwise.
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    point: '50%,12%'
+- assertVisible:
+    id: profile-user

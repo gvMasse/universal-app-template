@@ -1,0 +1,81 @@
+{
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "error": "Something went wrong.",
+    "loading": "Loading…"
+  },
+  "tabs": {
+    "items": "Items",
+    "profile": "Profile"
+  },
+  "items": {
+    "title": "My items",
+    "signedOut": "Sign in to keep a list of items on every device.",
+    "add": "Add",
+    "placeholder": "Something to remember",
+    "newItem": "New item",
+    "empty": "No items yet.",
+    "remove": "Delete {{title}}",
+    "limit": "You reached the maximum number of items."
+  },
+  "auth": {
+    "name": "Name",
+    "email": "E-mail",
+    "password": "Password",
+    "invalid": "Wrong e-mail or password.",
+    "emailTaken": "An account already uses this e-mail.",
+    "rateLimited": "Too many attempts. Try again in a few minutes.",
+    "passwordRule": "At least 8 characters, with a letter and a digit.",
+    "required": "Required.",
+    "haveAccount": "I already have an account",
+    "noAccount": "Create an account"
+  },
+  "verify": {
+    "title": "Confirm my e-mail",
+    "body": "We sent a 6-digit code to {{email}}.",
+    "code": "Code",
+    "submit": "Confirm",
+    "resend": "Send a new code",
+    "resendIn": "Send a new code ({{seconds}} s)",
+    "later": "Later",
+    "sent": "A new code is on its way.",
+    "done": "E-mail address confirmed.",
+    "invalid": "Wrong code.",
+    "expired": "This code has expired. Ask for a new one.",
+    "tooManyAttempts": "Too many tries. Ask for a new code.",
+    "tooSoon": "Wait a little before asking for another code."
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "App language",
+    "account": "My account",
+    "logout": "Sign out",
+    "login": "Sign in",
+    "register": "Create an account",
+    "unverified": "Your e-mail address is not confirmed yet.",
+    "delete": "Delete my account",
+    "deleteTitle": "Delete your account?",
+    "deleteBody": "Your items will be erased for good.",
+    "deleteConfirm": "Delete",
+    "deleted": "Your account was deleted.",
+    "deleteFailed": "Deleting failed. Check your connection and try again.",
+    "export": "Download my data",
+    "exportFailed": "The download failed. Check your connection and try again."
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "English"
+  },
+  "errors": {
+    "network": "Can't reach the server. Check your connection.",
+    "server": "The server had a problem. Try again in a moment.",
+    "notFound": "This is no longer available.",
+    "sessionExpired": "Your session has expired. Sign in again.",
+    "generic": "Something went wrong.",
+    "refresh": "Couldn't refresh. Showing what was loaded before."
+  },
+  "toast": {
+    "dismiss": "Dismiss"
+  }
+}

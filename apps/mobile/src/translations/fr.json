@@ -1,0 +1,81 @@
+{
+  "common": {
+    "back": "Retour",
+    "cancel": "Annuler",
+    "error": "Une erreur est survenue.",
+    "loading": "Chargement…"
+  },
+  "tabs": {
+    "items": "Éléments",
+    "profile": "Profil"
+  },
+  "items": {
+    "title": "Mes éléments",
+    "signedOut": "Connectez-vous pour retrouver votre liste sur tous vos appareils.",
+    "add": "Ajouter",
+    "placeholder": "Quelque chose à retenir",
+    "newItem": "Nouvel élément",
+    "empty": "Aucun élément pour l’instant.",
+    "remove": "Supprimer {{title}}",
+    "limit": "Vous avez atteint le nombre maximum d’éléments."
+  },
+  "auth": {
+    "name": "Nom",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "invalid": "E-mail ou mot de passe incorrect.",
+    "emailTaken": "Un compte utilise déjà cet e-mail.",
+    "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "passwordRule": "Au moins 8 caractères, dont une lettre et un chiffre.",
+    "required": "Obligatoire.",
+    "haveAccount": "J’ai déjà un compte",
+    "noAccount": "Créer un compte"
+  },
+  "verify": {
+    "title": "Confirmer mon e-mail",
+    "body": "Nous avons envoyé un code à 6 chiffres à {{email}}.",
+    "code": "Code",
+    "submit": "Confirmer",
+    "resend": "Envoyer un nouveau code",
+    "resendIn": "Envoyer un nouveau code ({{seconds}} s)",
+    "later": "Plus tard",
+    "sent": "Un nouveau code est en route.",
+    "done": "Adresse e-mail confirmée.",
+    "invalid": "Code incorrect.",
+    "expired": "Ce code a expiré. Demandez-en un nouveau.",
+    "tooManyAttempts": "Trop d’essais. Demandez un nouveau code.",
+    "tooSoon": "Patientez un peu avant de redemander un code."
+  },
+  "profile": {
+    "title": "Profil",
+    "language": "Langue de l’application",
+    "account": "Mon compte",
+    "logout": "Se déconnecter",
+    "login": "Se connecter",
+    "register": "Créer un compte",
+    "unverified": "Votre adresse e-mail n’est pas encore confirmée.",
+    "delete": "Supprimer mon compte",
+    "deleteTitle": "Supprimer votre compte ?",
+    "deleteBody": "Vos éléments seront effacés définitivement.",
+    "deleteConfirm": "Supprimer",
+    "deleted": "Votre compte a été supprimé.",
+    "deleteFailed": "La suppression a échoué. Vérifiez votre connexion et réessayez.",
+    "export": "Télécharger mes données",
+    "exportFailed": "Le téléchargement a échoué. Vérifiez votre connexion et réessayez."
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "English"
+  },
+  "errors": {
+    "network": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+    "server": "Le serveur a rencontré un problème. Réessayez dans un instant.",
+    "notFound": "Ce contenu n’est plus disponible.",
+    "sessionExpired": "Votre session a expiré. Reconnectez-vous.",
+    "generic": "Une erreur est survenue.",
+    "refresh": "Actualisation impossible. Affichage des données chargées avant."
+  },
+  "toast": {
+    "dismiss": "Fermer"
+  }
+}
