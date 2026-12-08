@@ -1,0 +1,71 @@
+name: Mobile release
+
+# Builds the app on EAS and sends it to the stores. Nothing runs until the EXPO_TOKEN secret
+# exists; see docs/mobile-release.md for the accounts and credentials it relies on.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Where the build goes
+        type: choice
+        options: [staging, production]
+        default: staging
+      platform:
+        description: Platforms to build
+        type: choice
+        options: [all, ios, android]
+        default: all
+  workflow_call:
+    inputs:
+      profile:
+        type: string
+        default: production
+      platform:
+        type: string
+        default: all
+    secrets:
+      EXPO_TOKEN:
+        required: false
+  push:
+    tags: ['mobile-v*']
+
+concurrency:
+  group: mobile-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build on EAS and submit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      PROFILE: ${{ inputs.profile || 'production' }}
+      PLATFORM: ${{ inputs.platform || 'all' }}
+    steps:
+      - name: Skip without an Expo token
+        if: env.EXPO_TOKEN == ''
+        run: echo "::notice::EXPO_TOKEN is not set, nothing to release."
+      - if: env.EXPO_TOKEN != ''
+        uses: actions/checkout@v7
+      - if: env.EXPO_TOKEN != ''
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - if: env.EXPO_TOKEN != ''
+        run: bun install --frozen-lockfile
+      - name: Check the mobile app
+        if: env.EXPO_TOKEN != ''
+        run: |
+          bun run --filter @app/mobile lint
+          bun run --filter @app/mobile typecheck
+          bun run --filter @app/mobile test
+      - name: Build and submit
+        if: env.EXPO_TOKEN != ''
+        working-directory: apps/mobile
+        run: >-
+          bunx eas-cli@latest build --profile "$PROFILE" --platform "$PLATFORM"
+          --non-interactive --no-wait --auto-submit

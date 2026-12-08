@@ -1,0 +1,44 @@
+name: Release
+
+# Keeps one release pull request per part (web, mobile, desktop) open from the Conventional
+# Commits on main. Merging it bumps the version, writes CHANGELOG.md, tags web-vX.Y.Z,
+# mobile-vX.Y.Z or desktop-vX.Y.Z and publishes a GitHub release. A mobile release then starts
+# the store build.
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    name: Release pull requests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      mobile: ${{ steps.release.outputs['apps/mobile--release_created'] }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # Tags pushed with the workflow token start no other workflow, so the store build is called here.
+  mobile:
+    name: Mobile store build
+    needs: release-please
+    if: needs.release-please.outputs.mobile == 'true'
+    uses: ./.github/workflows/mobile-release.yml
+    with:
+      profile: production
+      platform: all
+    secrets: inherit

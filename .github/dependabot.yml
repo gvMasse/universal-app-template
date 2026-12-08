@@ -1,0 +1,41 @@
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    ignore:
+      # Majors need a migration; take them on purpose, not from a bot.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      # The Expo SDK pins these; upgrade them with `bunx expo install --check`.
+      - dependency-name: 'expo'
+      - dependency-name: 'expo-*'
+      - dependency-name: '@expo/*'
+      - dependency-name: 'react-native'
+      - dependency-name: 'react-native-*'
+      - dependency-name: 'react'
+      - dependency-name: 'react-dom'
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+  - package-ecosystem: docker
+    directory: /config/production
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: oven/bun
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: chore
