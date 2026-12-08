@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/.next-e2e
+**/.expo
+**/out
+**/test-results
+**/playwright-report
+**/coverage
+**/*.tsbuildinfo
+.git
+config/.env
+config/production/.env
+apps/mobile/*
+!apps/mobile/package.json
+apps/desktop/*
+!apps/desktop/package.json

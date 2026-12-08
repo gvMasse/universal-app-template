@@ -1,0 +1,14 @@
+bun.lock
+**/node_modules
+**/.next
+**/.next-e2e
+**/.expo
+**/dist
+**/out
+**/test-results
+**/playwright-report
+packages/db/migrations
+apps/mobile/src/uniwind-types.d.ts
+apps/web/AGENTS.md
+apps/mobile/AGENTS.md
+**/CHANGELOG.md

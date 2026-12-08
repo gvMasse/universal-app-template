@@ -1,0 +1,18 @@
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-strong: #1d4ed8;
+  --color-primary-dark: #1e3a8a;
+  --color-secondary: #dbeafe;
+  --color-secondary-strong: #bfdbfe;
+  --color-ink: #111827;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-surface: #f9fafb;
+  --color-surface-strong: #f3f4f6;
+  --color-info: #0284c7;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-alert: #d97706;
+  --color-warning-bg: #fef3c7;
+  --color-warning-ink: #78350f;
+}

@@ -1,0 +1,15 @@
+commit-msg:
+  commands:
+    commitlint:
+      run: bunx commitlint --edit {1}
+
+pre-commit:
+  parallel: true
+  commands:
+    typecheck:
+      run: bun run typecheck
+    lint:
+      run: bun run lint
+    format:
+      glob: '*.{ts,tsx,js,mjs,cjs,json,css,md,yml}'
+      run: bunx prettier --check {staged_files}
