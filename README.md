@@ -159,6 +159,8 @@ Production runs on one Linux server with Docker, nginx and Postgres: see
       `RESEND_API_KEY` for real mail.
 - [ ] Settings → Actions → General → tick **Allow GitHub Actions to create and approve pull
       requests**. GitHub leaves it off, and release-please fails without it.
+- [ ] Settings → Rules → Rulesets: protect `main` (pull request required, CI and Security jobs as
+      required checks, no force push). GitHub does not copy rulesets from a template.
 - [ ] Reset the versions in `.release-please-manifest.json` and the `version` fields if you want
       to start from something other than 0.1.0.
 - [ ] Replace the `items` feature with your own, the seed with your own fake data, and the pictures in
