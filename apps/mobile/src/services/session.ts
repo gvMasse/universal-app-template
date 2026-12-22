@@ -1,15 +1,10 @@
-import * as SecureStore from 'expo-secure-store';
 import { useSyncExternalStore } from 'react';
+import { getStored, setStored } from './storage';
 
 const TOKEN_KEY = 'app.session';
 
-let token: string | null = null;
+let token = getStored(TOKEN_KEY);
 const listeners = new Set<() => void>();
-
-export async function loadSession() {
-  token = await SecureStore.getItemAsync(TOKEN_KEY);
-  listeners.forEach(listener => listener());
-}
 
 export function getToken() {
   return token;
@@ -17,8 +12,7 @@ export function getToken() {
 
 export async function setToken(next: string | null) {
   token = next;
-  if (next) await SecureStore.setItemAsync(TOKEN_KEY, next);
-  else await SecureStore.deleteItemAsync(TOKEN_KEY);
+  await setStored(TOKEN_KEY, next);
   listeners.forEach(listener => listener());
 }
 

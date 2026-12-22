@@ -1,7 +1,6 @@
 import '../services/polyfills';
 import '../global.css';
 import '../translations';
-import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -11,7 +10,6 @@ import { COLORS } from '@app/theme';
 import ToastHost from '../commons/toast-host/component';
 import { api, TRPCProvider } from '../services/api';
 import { queryClient } from '../services/query-client';
-import { loadSession } from '../services/session';
 
 function Routes() {
   const { t } = useTranslation();
@@ -31,14 +29,6 @@ function Routes() {
 }
 
 export default function RootLayout() {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    void loadSession().finally(() => setReady(true));
-  }, []);
-
-  if (!ready) return null;
-
   return (
     <QueryClientProvider client={queryClient}>
       <TRPCProvider trpcClient={api} queryClient={queryClient}>

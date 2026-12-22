@@ -11,7 +11,7 @@ export function useLocale() {
 
   const setLocale = useCallback(
     async (next: Locale) => {
-      saveLocale(next);
+      await saveLocale(next);
       await i18n.changeLanguage(next);
       if (getToken()) await api.account.update.mutate({ locale: next }).catch(() => undefined);
     },
