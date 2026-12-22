@@ -18,6 +18,8 @@ permissions:
 jobs:
   release-please:
     name: Release pull requests
+    # The template itself ships nothing; the projects created from it do.
+    if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
