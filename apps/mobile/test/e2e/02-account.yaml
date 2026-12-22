@@ -23,9 +23,20 @@ tags: [mail]
 - tapOn:
     id: register-email
 - inputText: ${output.email}
-# Last, because iOS offers a strong password there and keeps the focus on the field.
 - tapOn:
     id: register-password
+# iOS covers the keyboard with a "Use Strong Password?" sheet that swallows the typing and that
+# Maestro cannot see: close it with its cross, then focus the field again.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - tapOn:
+          point: '92%,58%'
+      - tapOn:
+          id: register-password
 - inputText: password1
 - hideKeyboard
 - tapOn:
