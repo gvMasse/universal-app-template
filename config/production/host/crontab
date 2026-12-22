@@ -1,5 +1,7 @@
 # Install with: crontab -u root config/production/host/crontab
 BACKUP_GPG_RECIPIENT=backups@app.example.com
 15 3 * * * /opt/app/config/production/host/backup.sh >> /var/log/app/backup.log 2>&1
+# Delete expired sessions, codes and rate-limit rows.
+45 3 * * * docker compose -f /opt/app/config/production/docker-compose.yml --env-file /opt/app/config/production/.env exec -T web bun /app/packages/api/scripts/purge.ts >> /var/log/app/purge.log 2>&1
 # Pick up renewed certificates.
 30 4 * * 1 docker compose -f /opt/app/config/production/docker-compose.yml --env-file /opt/app/config/production/.env exec -T nginx nginx -s reload

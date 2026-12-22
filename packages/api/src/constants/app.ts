@@ -15,6 +15,8 @@ export const VERIFICATION_MAX_ATTEMPTS = 5;
 
 export const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
+export const PURGE_GRACE_MS = 24 * 60 * 60 * 1000;
+
 export const ITEM_LIMIT = 200;
 
 const MINUTE_MS = 60 * 1000;

@@ -23,6 +23,7 @@ internet ─▶ ufw (22, 80, 443) ─▶ nginx (TLS, rate limits) ─▶ web (Ne
 | Image contents  | `web.Dockerfile`                 | Debian security updates applied; production packages only, no build tools.            |
 | Database        | `postgres/init-roles.sh`         | The app logs in as `app_rw` (rows only); migrations run as `app_owner`.               |
 | Backups         | `host/backup.sh`, `host/crontab` | Nightly `pg_dump`, GPG-encrypted, 14 days kept.                                       |
+| Daily purge     | `host/crontab`                   | Deletes expired sessions, codes and rate-limit rows a day after they expire.          |
 | Health          | `docker-compose.yml` → `web`     | Healthcheck on `/api/health` (database included); nginx starts once it passes.        |
 
 The app also defends itself, whatever is in front of it:
