@@ -2,7 +2,7 @@
   "name": "app",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "bun@1.3.14",
+  "packageManager": "bun@1.5.0",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -15,9 +15,11 @@
     "db:seed": "bun run --filter @app/db seed",
     "db:generate": "bun run --filter @app/db generate",
     "admin:create": "bun --env-file=config/.env packages/db/scripts/create-admin.ts",
+    "jobs:purge": "bun --env-file=config/.env packages/api/scripts/purge.ts",
     "dev:web": "bun run --filter @app/web dev",
     "dev:mobile": "bun run --filter @app/mobile start",
     "dev:desktop": "bun run --filter @app/desktop dev",
+    "build:mobile": "bun run --filter @app/mobile build",
     "build:desktop": "bun run --filter @app/desktop build",
     "typecheck": "bun run --filter '*' typecheck",
     "lint": "bun run --filter '*' lint",
@@ -30,21 +32,23 @@
   "devDependencies": {
     "@commitlint/cli": "~21.3.0",
     "@commitlint/config-conventional": "~21.3.0",
-    "lefthook": "~2.2.4",
+    "lefthook": "~2.3.3",
     "typescript": "~6.0.3",
-    "prettier": "~3.10.1",
+    "prettier": "~3.10.3",
     "eslint": "~9.39.5",
     "@eslint/js": "~9.39.5",
-    "typescript-eslint": "~8.74.0",
-    "eslint-config-prettier": "~10.1.9"
+    "typescript-eslint": "~8.77.0",
+    "eslint-config-prettier": "~10.2.0"
   },
   "trustedDependencies": [
     "unrs-resolver",
     "lefthook"
   ],
   "resolutions": {
-    "react": "~19.3.0",
-    "react-dom": "~19.3.0",
-    "cross-spawn": "~7.1.2"
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "cross-spawn": "~7.1.2",
+    "parse5": "~8.1.1",
+    "plist": "~5.0.1"
   }
 }
