@@ -5,6 +5,14 @@ API. It ships accounts, an admin back-office, the tooling, CI, releases and a ha
 setup. One example feature, **items** (create, list, delete for the signed-in user), runs on
 every surface so you can copy its shape for your own.
 
+| Web                                           | Desktop                                               | Mobile                                                                 |
+| --------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![Items on the web](docs/screenshots/web.png) | ![Items on the desktop](docs/screenshots/desktop.png) | <img src="docs/screenshots/mobile.png" alt="Items on iOS" width="220"> |
+
+The back-office, at `/admin`:
+
+![Users in the back-office](docs/screenshots/admin.png)
+
 ## How the pieces talk
 
 ```
@@ -50,7 +58,7 @@ each client's `items` screen. Files are split by role (`controller`, `getter`, `
 
 ## Getting started
 
-Needs Bun 1.3, Docker, and for mobile Xcode or Android Studio.
+Needs Bun 1.5, Docker, and for mobile Xcode or Android Studio.
 
 ```bash
 bun install
@@ -78,6 +86,10 @@ and an admin `admin@example.com` / `change-me-locally`.
 The first `dev:desktop` downloads the Electron binary (Electron 45 does this lazily, not at
 install).
 
+`bun run jobs:purge` deletes expired sessions, codes and rate-limit rows. Production runs it every
+night from cron (`config/production/host/crontab`). Copy `packages/api/scripts/purge.ts` for your own
+scheduled jobs.
+
 ## Checks
 
 | Command                    | Runs                                                                |
@@ -89,10 +101,25 @@ install).
 | `bun run test:e2e`         | Playwright on the web app (its own server on port 3100).            |
 | `bun run test:e2e:desktop` | Builds the desktop app and drives it with Playwright (API on 3200). |
 
+`bun run build:mobile` bundles the iOS, Android and web apps, as CI does.
+
 Mobile flows run with Maestro, see `apps/mobile/test/e2e/README.md`.
 
 lefthook runs format, lint and typecheck before each commit, and commitlint on the message
 (Conventional Commits, body lines of 100 characters at most).
+
+## Updating dependencies
+
+`bun outdated --filter '*'` lists what is behind. These are held back on purpose:
+
+- **Expo's packages, React and React Native**: the Expo SDK picks the versions. React is pinned to
+  the exact version React Native was built with, or the app fails at launch. Update them with
+  `bunx expo install --fix` in `apps/mobile`, then match the root `resolutions`.
+- **TypeScript 6 and ESLint 9**: typescript-eslint and eslint-plugin-react do not accept the next
+  majors yet.
+- **`@types/node` 24**: matches the Node version of the production image.
+- **`parse5` and `plist`** in `resolutions`: patched versions of build-time packages. Remove them
+  once jest-expo and Expo ship the fixes.
 
 ## Releases
 
@@ -121,7 +148,7 @@ Production runs on one Linux server with Docker, nginx and Postgres: see
       sender name.
 - [ ] Replace `com.example.app` (iOS `bundleIdentifier`, Android `package`) and the
       `example.com` hosts in `apps/mobile/eas.json` and `config/production`.
-- [ ] Rename the Docker containers, database and ports in `config/docker-compose.yml`,
+- [ ] Rename the Docker project (`name:`), containers, database and ports in `config/docker-compose.yml`,
       `config/.env.example`, `.github/workflows/ci.yml` and the test database scripts, so the
       project can run next to others.
 - [ ] Set the colours in `packages/theme` and replace the icons in `apps/mobile/assets`.
@@ -130,7 +157,10 @@ Production runs on one Linux server with Docker, nginx and Postgres: see
 - [ ] Secrets in GitHub (Settings → Secrets and variables → Actions): `EXPO_TOKEN` for mobile
       builds. On the server, `config/production/.env` with `DOMAIN`, the database passwords and
       `RESEND_API_KEY` for real mail.
+- [ ] Settings → Actions → General → tick **Allow GitHub Actions to create and approve pull
+      requests**. GitHub leaves it off, and release-please fails without it.
 - [ ] Reset the versions in `.release-please-manifest.json` and the `version` fields if you want
       to start from something other than 0.1.0.
-- [ ] Replace the `items` feature with your own, and the seed with your own fake data.
+- [ ] Replace the `items` feature with your own, the seed with your own fake data, and the pictures in
+      `docs/screenshots`.
 - [ ] For the template repo itself: Settings → General → tick **Template repository**.
