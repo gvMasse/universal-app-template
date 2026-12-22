@@ -20,7 +20,7 @@ export default defineConfig({
   webServer: {
     command: `bun run dev --port ${PORT}`,
     cwd: resolve(__dirname, '../web'),
-    url: `http://localhost:${PORT}/api/health`,
+    url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 120_000,
     env: {
