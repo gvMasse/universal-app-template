@@ -12,6 +12,12 @@
       "runtimeExecutable": "bun",
       "runtimeArgs": ["run", "--filter", "@app/mobile", "web"],
       "port": 8081
+    },
+    {
+      "name": "storybook",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "--filter", "@app/storybook", "dev"],
+      "port": 6006
     }
   ]
 }

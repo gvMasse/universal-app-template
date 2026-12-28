@@ -9,6 +9,8 @@ bun.lock
 **/playwright-report
 packages/db/migrations
 apps/mobile/src/uniwind-types.d.ts
+apps/storybook/uniwind-types.d.ts
+apps/storybook/.storybook/storybook.lock
 apps/web/AGENTS.md
 apps/mobile/AGENTS.md
 **/CHANGELOG.md

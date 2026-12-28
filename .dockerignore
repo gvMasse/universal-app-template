@@ -14,3 +14,6 @@ apps/mobile/*
 !apps/mobile/package.json
 apps/desktop/*
 !apps/desktop/package.json
+apps/storybook/*
+!apps/storybook/package.json
+!apps/storybook/types.ts

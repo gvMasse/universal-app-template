@@ -7,7 +7,7 @@
     ".": {
       "component": "web",
       "release-type": "node",
-      "exclude-paths": ["apps/mobile", "apps/desktop"]
+      "exclude-paths": ["apps/mobile", "apps/desktop", "apps/storybook"]
     },
     "apps/mobile": {
       "component": "mobile",

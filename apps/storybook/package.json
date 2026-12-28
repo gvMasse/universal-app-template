@@ -1,0 +1,37 @@
+{
+  "name": "@app/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./types": "./types.ts"
+  },
+  "scripts": {
+    "dev": "storybook dev --port 6006 --no-open",
+    "build": "storybook build --output-dir dist",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "~0.88.2",
+    "react-native-web": "~0.21.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "~1.66.1",
+    "@storybook/addon-a11y": "~11.1.2",
+    "@storybook/addon-docs": "~11.1.2",
+    "@storybook/react-native-web-vite": "~11.1.2",
+    "@tailwindcss/vite": "~4.3.5",
+    "@types/node": "~24",
+    "@types/react": "~19.3.4",
+    "eslint": "~9.39.5",
+    "storybook": "~11.1.2",
+    "tailwindcss": "~4.3.5",
+    "typescript": "~6.0.3",
+    "uniwind": "~1.14.1",
+    "vite": "~8.4.5"
+  }
+}

@@ -51,6 +51,7 @@ each client's `items` screen. Files are split by role (`controller`, `getter`, `
 | `apps/web`       | Next 16: landing, `/items`, `/admin` back-office, the tRPC route, health.   |
 | `apps/mobile`    | Expo SDK 58 with expo-router, i18n (en, fr), Maestro flows.                 |
 | `apps/desktop`   | Electron + Vite + React, sandboxed renderer, Playwright test.               |
+| `apps/storybook` | Component docs for the three apps, in one Storybook.                        |
 | `packages/api`   | Router, services (sessions, mail, TOTP, rate limits, audit), shared client. |
 | `packages/db`    | Drizzle schema, migrations, fake seed, `create-admin` script.               |
 | `packages/theme` | Colours shared by every surface.                                            |
@@ -76,12 +77,13 @@ Postgres listens on **5434** and Mailpit on **8026** (open http://localhost:8026
 verification mails). The seed creates `demo@example.com` / `demo-password-1` with three items
 and an admin `admin@example.com` / `change-me-locally`.
 
-| Command                | What it does                                                             |
-| ---------------------- | ------------------------------------------------------------------------ |
-| `bun run dev:web`      | Web and API on http://localhost:3000.                                    |
-| `bun run dev:mobile`   | Expo dev server. Set `EXPO_PUBLIC_API_URL` to reach the API on a device. |
-| `bun run dev:desktop`  | Electron window against `VITE_API_URL` (default http://localhost:3000).  |
-| `bun run admin:create` | `bun run admin:create you@example.com "Your Name"` prints a password.    |
+| Command                 | What it does                                                             |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `bun run dev:web`       | Web and API on http://localhost:3000.                                    |
+| `bun run dev:mobile`    | Expo dev server. Set `EXPO_PUBLIC_API_URL` to reach the API on a device. |
+| `bun run dev:desktop`   | Electron window against `VITE_API_URL` (default http://localhost:3000).  |
+| `bun run dev:storybook` | Component docs on http://localhost:6006.                                 |
+| `bun run admin:create`  | `bun run admin:create you@example.com "Your Name"` prints a password.    |
 
 The first `dev:desktop` downloads the Electron binary (Electron 45 does this lazily, not at
 install).
@@ -92,14 +94,15 @@ scheduled jobs.
 
 ## Checks
 
-| Command                    | Runs                                                                |
-| -------------------------- | ------------------------------------------------------------------- |
-| `bun run format:check`     | Prettier.                                                           |
-| `bun run lint`             | ESLint: 50 lines per function, complexity 7, 4 params, 100 columns. |
-| `bun run typecheck`        | Strict TypeScript in every package.                                 |
-| `bun run test`             | Unit tests, plus API tests against the `app_test` database.         |
-| `bun run test:e2e`         | Playwright on the web app (its own server on port 3100).            |
-| `bun run test:e2e:desktop` | Builds the desktop app and drives it with Playwright (API on 3200). |
+| Command                      | Runs                                                                |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `bun run format:check`       | Prettier.                                                           |
+| `bun run lint`               | ESLint: 50 lines per function, complexity 7, 4 params, 100 columns. |
+| `bun run typecheck`          | Strict TypeScript in every package.                                 |
+| `bun run test`               | Unit tests, plus API tests against the `app_test` database.         |
+| `bun run test:e2e`           | Playwright on the web app (its own server on port 3100).            |
+| `bun run test:e2e:desktop`   | Builds the desktop app and drives it with Playwright (API on 3200). |
+| `bun run test:e2e:storybook` | Builds Storybook and opens every story (port 6106).                 |
 
 `bun run build:mobile` bundles the iOS, Android and web apps, as CI does.
 
@@ -107,6 +110,18 @@ Mobile flows run with Maestro, see `apps/mobile/test/e2e/README.md`.
 
 lefthook runs format, lint and typecheck before each commit, and commitlint on the message
 (Conventional Commits, body lines of 100 characters at most).
+
+## Component docs
+
+One Storybook covers web, desktop and mobile, so the same component can be compared across apps.
+Put a `component.stories.tsx` next to the component, with its types from `@app/storybook/types`:
+it appears under its app, with a page listing its props. The accessibility panel checks each story.
+
+- Each app keeps its own stylesheet, loaded from `apps/storybook/styles`.
+- Mobile components are drawn by `react-native-web`, as in the Expo web build. Check the exact
+  native look on a simulator.
+- Write stories for components, not whole screens: those are covered by the end-to-end tests. A
+  component that calls the API needs its provider, see the web `auth-form`.
 
 ## Updating dependencies
 
