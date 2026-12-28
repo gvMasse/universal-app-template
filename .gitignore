@@ -19,5 +19,6 @@ next-env.d.ts
 test-results/
 playwright-report/
 apps/mobile/src/uniwind-types.d.ts
+apps/storybook/uniwind-types.d.ts
 .next-e2e/
 apps/desktop/out/

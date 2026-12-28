@@ -19,15 +19,18 @@
     "dev:web": "bun run --filter @app/web dev",
     "dev:mobile": "bun run --filter @app/mobile start",
     "dev:desktop": "bun run --filter @app/desktop dev",
+    "dev:storybook": "bun run --filter @app/storybook dev",
     "build:mobile": "bun run --filter @app/mobile build",
     "build:desktop": "bun run --filter @app/desktop build",
+    "build:storybook": "bun run --filter @app/storybook build",
     "typecheck": "bun run --filter '*' typecheck",
     "lint": "bun run --filter '*' lint",
     "test": "bun run --filter '*' test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "bun run --filter @app/web test:e2e",
-    "test:e2e:desktop": "bun run --filter @app/desktop test:e2e"
+    "test:e2e:desktop": "bun run --filter @app/desktop test:e2e",
+    "test:e2e:storybook": "bun run --filter @app/storybook test:e2e"
   },
   "devDependencies": {
     "@commitlint/cli": "~21.3.0",

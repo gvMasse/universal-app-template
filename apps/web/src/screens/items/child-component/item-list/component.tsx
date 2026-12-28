@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { readApiError } from '@app/api/shared';
 import { isValidTitle } from '../../check';
 import { useItems } from '../../getter';
-import { formatItemDate, getErrorText } from '../../mapper';
+import { getErrorText } from '../../mapper';
 import { useItemActions } from '../../setter';
 import { s } from '../../style';
+import ItemRow from '../item-row/component';
 
 function AddForm() {
   const [title, setTitle] = useState('');
@@ -53,21 +54,12 @@ export default function ItemList() {
       {data?.length === 0 && <p className={s.muted}>No items yet.</p>}
       <ul data-testid="item-list">
         {data?.map(item => (
-          <li key={item.id} className={s.row}>
-            <span className="text-ink">{item.title}</span>
-            <span className="flex items-center gap-4">
-              <span className={s.muted}>{formatItemDate(item.createdAt)}</span>
-              <button
-                type="button"
-                aria-label={`Delete ${item.title}`}
-                className={s.remove}
-                disabled={remove.isPending}
-                onClick={() => remove.mutate({ id: item.id })}
-              >
-                Delete
-              </button>
-            </span>
-          </li>
+          <ItemRow
+            key={item.id}
+            item={item}
+            disabled={remove.isPending}
+            onRemove={id => remove.mutate({ id })}
+          />
         ))}
       </ul>
     </section>
