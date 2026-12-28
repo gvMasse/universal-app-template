@@ -1,3 +1,4 @@
 @import 'tailwindcss/theme.css';
 @import '../../../packages/theme/theme.css' theme(static);
 @import '../../desktop/src/renderer/src/styles.css';
+@import './scheme.css';

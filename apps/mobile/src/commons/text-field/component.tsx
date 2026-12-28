@@ -15,7 +15,7 @@ export default function TextField({ label, value, onChange, error, ...input }: P
         accessibilityLabel={label}
         value={value}
         onChangeText={onChange}
-        className={`rounded-2xl border bg-white px-4 py-3 text-base text-ink ${error ? 'border-danger' : 'border-line'}`}
+        className={`rounded-2xl border bg-card px-4 py-3 text-base text-ink ${error ? 'border-danger' : 'border-line'}`}
         {...input}
       />
       {error ? <Text className="text-sm text-danger">{error}</Text> : null}

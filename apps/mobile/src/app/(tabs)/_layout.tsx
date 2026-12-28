@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import { Tabs } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@app/theme';
+import { useColors } from '../../hooks/use-colors';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -13,17 +13,18 @@ const TABS = [
 
 const icon = (name: IconName) =>
   function TabIcon({ focused, size }: { focused: boolean; size: number }) {
-    return <Ionicons name={name} size={size} color={focused ? COLORS.primary : COLORS.muted} />;
+    const colors = useColors();
+    return <Ionicons name={name} size={size} color={focused ? colors.primary : colors.muted} />;
   };
 
 export default function TabsLayout() {
   const { t } = useTranslation();
+  const colors = useColors();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.muted
+        tabBarInactiveTintColor: colors.muted
       }}
     >
       {TABS.map(tab => (

@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./theme.css": "./theme.css"
+    "./theme.css": "./theme.css",
+    "./theme.mobile.css": "./theme.mobile.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

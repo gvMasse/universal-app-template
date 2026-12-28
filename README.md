@@ -92,6 +92,16 @@ install).
 night from cron (`config/production/host/crontab`). Copy `packages/api/scripts/purge.ts` for your own
 scheduled jobs.
 
+## Dark mode
+
+Web, mobile and desktop follow the light or dark setting of the device. The back office stays light.
+Each color has both values in `packages/theme`: `theme.css` for web, `theme.mobile.css` for mobile,
+and `src/index.ts` for TypeScript. A test keeps the three in step and checks that text stays readable in both schemes.
+
+- Use the names (`bg-card`, `text-ink`, `text-on-primary`), never `bg-white` or `text-white`.
+- On mobile, icons and headers take a color instead of a class: use `useColors()`.
+- Storybook has a Light/Dark switch in its toolbar.
+
 ## API documentation
 
 `/admin/api-docs` shows every route in Swagger UI, for signed-in admins. It is generated from the

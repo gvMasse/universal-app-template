@@ -25,7 +25,7 @@ export default function VerifyBanner({ email }: { email: string }) {
           aria-label="Verification code"
           inputMode="numeric"
           autoComplete="one-time-code"
-          className={`${s.input} w-36 bg-white`}
+          className={`${s.input} w-36 bg-card text-ink`}
           value={code}
           onChange={event => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
         />

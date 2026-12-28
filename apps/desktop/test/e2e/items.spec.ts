@@ -43,3 +43,12 @@ test('explains a wrong password', async () => {
   await window.getByRole('button', { name: 'Sign in' }).click();
   await expect(window.getByRole('alert')).toHaveText('Wrong e-mail or password.');
 });
+
+test('follows the color scheme of the system', async () => {
+  const window = await app.firstWindow();
+  const body = window.locator('body');
+  await window.emulateMedia({ colorScheme: 'dark' });
+  await expect(body).toHaveCSS('background-color', 'rgb(17, 24, 39)');
+  await window.emulateMedia({ colorScheme: 'light' });
+  await expect(body).toHaveCSS('background-color', 'rgb(249, 250, 251)');
+});

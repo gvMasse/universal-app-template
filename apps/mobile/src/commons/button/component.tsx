@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { ActivityIndicator, Pressable, Text } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useColors } from '../../hooks/use-colors';
 import { getContainerClass, ICON_COLOR, LABEL, type Variant } from './style';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -20,8 +21,9 @@ function Leading({
   icon,
   loading
 }: Pick<Props, 'icon' | 'loading'> & { variant: Variant }) {
-  if (loading) return <ActivityIndicator color={ICON_COLOR[variant]} />;
-  return icon ? <Ionicons name={icon} size={18} color={ICON_COLOR[variant]} /> : null;
+  const color = useColors()[ICON_COLOR[variant]];
+  if (loading) return <ActivityIndicator color={color} />;
+  return icon ? <Ionicons name={icon} size={18} color={color} /> : null;
 }
 
 export default function Button({

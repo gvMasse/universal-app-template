@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: light dark;
+}
+
 body {
   margin: 0;
   background: var(--color-surface);
@@ -26,7 +30,7 @@ main {
   gap: 12px;
   padding: 24px;
   border-radius: 16px;
-  background: white;
+  background: var(--color-card);
   border: 1px solid var(--color-line);
 }
 
@@ -49,7 +53,7 @@ button {
   border: 0;
   border-radius: 8px;
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
   font: inherit;
   cursor: pointer;
 }
