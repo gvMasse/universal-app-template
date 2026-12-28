@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   headers: async () => [{ source: '/:path*', headers: SECURITY_HEADERS }],
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
-  transpilePackages: ['@app/api', '@app/db'],
+  transpilePackages: ['@app/api', '@app/db', '@app/theme'],
   serverExternalPackages: ['postgres'],
   turbopack: {
     root: resolve(import.meta.dirname, '../..'),

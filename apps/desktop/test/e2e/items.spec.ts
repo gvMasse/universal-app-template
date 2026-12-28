@@ -5,12 +5,19 @@ import { _electron, expect, test, type ElectronApplication } from '@playwright/t
 import { DEMO_ITEMS, DEMO_USER } from '@app/db';
 
 let app: ElectronApplication;
+let userDataDir: string;
+
+// Playwright forces the light scheme by default, which would hide the choice of the user.
+const launch = () =>
+  _electron.launch({
+    args: [resolve(__dirname, '../../out/main/index.js')],
+    env: { ...process.env, APP_USER_DATA_DIR: userDataDir },
+    colorScheme: null
+  });
 
 test.beforeEach(async () => {
-  app = await _electron.launch({
-    args: [resolve(__dirname, '../../out/main/index.js')],
-    env: { ...process.env, APP_USER_DATA_DIR: mkdtempSync(join(tmpdir(), 'app-desktop-')) }
-  });
+  userDataDir = mkdtempSync(join(tmpdir(), 'app-desktop-'));
+  app = await launch();
 });
 
 test.afterEach(async () => {
@@ -51,4 +58,22 @@ test('follows the color scheme of the system', async () => {
   await expect(body).toHaveCSS('background-color', 'rgb(17, 24, 39)');
   await window.emulateMedia({ colorScheme: 'light' });
   await expect(body).toHaveCSS('background-color', 'rgb(249, 250, 251)');
+});
+
+test('keeps the chosen theme after a restart', async () => {
+  const dark = ['background-color', 'rgb(17, 24, 39)'] as const;
+  const light = ['background-color', 'rgb(249, 250, 251)'] as const;
+  const window = await app.firstWindow();
+  const picker = window.getByLabel('Appearance');
+  await expect(picker).toHaveValue('system');
+  await picker.selectOption('light');
+  await expect(window.locator('body')).toHaveCSS(...light);
+  await picker.selectOption('dark');
+  await expect(window.locator('body')).toHaveCSS(...dark);
+
+  await app.close();
+  app = await launch();
+  const reopened = await app.firstWindow();
+  await expect(reopened.getByLabel('Appearance')).toHaveValue('dark');
+  await expect(reopened.locator('body')).toHaveCSS(...dark);
 });

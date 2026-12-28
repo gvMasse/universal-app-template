@@ -10,6 +10,9 @@ import ToastHost from '../commons/toast-host/component';
 import { useColors, useScheme } from '../hooks/use-colors';
 import { api, TRPCProvider } from '../services/api';
 import { queryClient } from '../services/query-client';
+import { applyTheme, readTheme } from '../services/theme';
+
+applyTheme(readTheme());
 
 function useNavigationTheme() {
   const colors = useColors();

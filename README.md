@@ -94,7 +94,9 @@ scheduled jobs.
 
 ## Dark mode
 
-Web, mobile and desktop follow the light or dark setting of the device. The back office stays light.
+Web, mobile and desktop follow the light or dark setting of the device, unless the user picks Light
+or Dark: in the page footer on web, in Profile on mobile, under the content on desktop. The choice
+is saved per device. The back office stays light.
 Each color has both values in `packages/theme`: `theme.css` for web, `theme.mobile.css` for mobile,
 and `src/index.ts` for TypeScript. A test keeps the three in step and checks that text stays readable in both schemes.
 

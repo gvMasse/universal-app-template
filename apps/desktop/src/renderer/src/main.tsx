@@ -11,14 +11,20 @@ const root = document.getElementById('root');
 if (!root) throw new Error('#root is missing from index.html');
 applyTheme(document.documentElement);
 
-void loadSession().finally(() =>
-  createRoot(root).render(
+async function start(container: HTMLElement) {
+  const [theme] = await Promise.all([
+    window.desktop.readTheme(),
+    loadSession().catch(() => undefined)
+  ]);
+  createRoot(container).render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <TRPCProvider trpcClient={api} queryClient={queryClient}>
-          <App />
+          <App theme={theme} />
         </TRPCProvider>
       </QueryClientProvider>
     </StrictMode>
-  )
-);
+  );
+}
+
+void start(root);

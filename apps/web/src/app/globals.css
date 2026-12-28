@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '../../../../packages/theme/theme.css';
+@import '../../../../packages/theme/scheme.css';
 
 :root {
   color-scheme: light dark;

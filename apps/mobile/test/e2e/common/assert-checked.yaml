@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+# iOS has no checked state in Maestro: it reads as part of the accessibility value.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          id: ${ID}
+          text: '.*radio button, checked.*'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: ${ID}
+          checked: true

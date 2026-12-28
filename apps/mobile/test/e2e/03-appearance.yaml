@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: Choose dark, restart, then go back to the setting of the device
+tags: [smoke]
+---
+- runFlow: common/launch.yaml
+- tapOn:
+    id: tab-profile
+- tapOn:
+    id: profile-theme-dark
+- stopApp
+- openLink: 'exp://127.0.0.1:8081?__expo_disable_onboarding=1&__expo_disable_fab=1'
+- extendedWaitUntil:
+    visible:
+      id: tab-profile
+    timeout: 60000
+- tapOn:
+    id: tab-profile
+- runFlow:
+    file: common/assert-checked.yaml
+    env:
+      ID: profile-theme-dark
+- tapOn:
+    id: profile-theme-system
+- runFlow:
+    file: common/assert-checked.yaml
+    env:
+      ID: profile-theme-system

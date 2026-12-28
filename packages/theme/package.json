@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./scheme.css": "./scheme.css",
     "./theme.css": "./theme.css",
     "./theme.mobile.css": "./theme.mobile.css"
   },

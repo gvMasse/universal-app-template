@@ -49,6 +49,7 @@
   "profile": {
     "title": "Profil",
     "language": "Langue de l’application",
+    "appearance": "Apparence",
     "account": "Mon compte",
     "logout": "Se déconnecter",
     "login": "Se connecter",
@@ -66,6 +67,11 @@
   "languages": {
     "fr": "Français",
     "en": "English"
+  },
+  "themes": {
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
   },
   "errors": {
     "network": "Impossible de joindre le serveur. Vérifiez votre connexion.",

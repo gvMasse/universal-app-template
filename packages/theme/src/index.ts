@@ -1,3 +1,5 @@
+export * from './choice';
+
 const LIGHT = {
   page: '#ffffff',
   card: '#ffffff',
