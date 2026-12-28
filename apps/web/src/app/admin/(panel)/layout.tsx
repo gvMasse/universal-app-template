@@ -9,7 +9,8 @@ import { logout } from '@/screens/admin-login/setter';
 const LINKS = [
   { href: '/admin', label: 'Users' },
   { href: '/admin/audit', label: 'Journal' },
-  { href: '/admin/security', label: 'Security' }
+  { href: '/admin/security', label: 'Security' },
+  { href: '/admin/api-docs', label: 'API' }
 ] as const;
 
 function Nav() {

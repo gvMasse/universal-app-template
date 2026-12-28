@@ -90,6 +90,17 @@ install).
 night from cron (`config/production/host/crontab`). Copy `packages/api/scripts/purge.ts` for your own
 scheduled jobs.
 
+## API documentation
+
+`/admin/api-docs` shows every route in Swagger UI, for signed-in admins. It is generated from the
+tRPC router and its Zod schemas, so there is nothing to update when a procedure changes. Requests
+can be sent from the page in development only. For Postman or a similar tool, download
+`openapi.json` from the page.
+
+It lists inputs and who may call each procedure. Results are typed in TypeScript only: use
+`RouterOutputs` from `@app/api/client`. Plain HTTP routes, such as `/api/health`, are listed by hand
+in `packages/api/src/services/openapi.ts`.
+
 ## Checks
 
 | Command                    | Runs                                                                |
@@ -144,7 +155,8 @@ Production runs on one Linux server with Docker, nginx and Postgres: see
       (`apps/web/next.config.ts`), the `--filter` scripts, `.claude/launch.json` and
       `commitlint.config.mjs`. Then `bun install` to refresh `bun.lock`.
 - [ ] Rename "App": `apps/mobile/app.json` (`name`, `slug`, `scheme`), the web `metadata`, the
-      desktop window title and `index.html`, the TOTP issuer in `packages/api`, and the mail
+      desktop window title and `index.html`, the TOTP issuer and the API docs title in
+      `packages/api`, and the mail
       sender name.
 - [ ] Replace `com.example.app` (iOS `bundleIdentifier`, Android `package`) and the
       `example.com` hosts in `apps/mobile/eas.json` and `config/production`.

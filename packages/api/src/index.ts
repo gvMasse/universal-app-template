@@ -1,5 +1,6 @@
 export { appRouter, type AppRouter } from './router';
 export { createCallerFactory } from './trpc';
+export { getOpenApiDocument } from './services/openapi';
 export type { Context } from './context';
 export {
   createLogMailSender,

@@ -20,7 +20,14 @@ function createTrace() {
   };
 }
 
-const t = initTRPC.context<Context>().create({ transformer: superjson });
+export type Access = 'public' | 'user' | 'admin';
+
+/** Read by the API docs, so they show who may call a procedure. */
+export interface ProcedureMeta {
+  access: Access;
+}
+
+const t = initTRPC.context<Context>().meta<ProcedureMeta>().create({ transformer: superjson });
 
 const logged = t.procedure.use(async ({ ctx, path, type, next }) => {
   const trace = createTrace();
@@ -39,10 +46,10 @@ const logged = t.procedure.use(async ({ ctx, path, type, next }) => {
 });
 
 export const router = t.router;
-export const publicProcedure = logged;
+export const publicProcedure = logged.meta({ access: 'public' });
 export const createCallerFactory = t.createCallerFactory;
 
-export const authedProcedure = logged.use(async ({ ctx, next }) => {
+export const authedProcedure = logged.meta({ access: 'user' }).use(async ({ ctx, next }) => {
   const userId = await getSessionUserId(ctx.db, ctx.sessionToken);
   if (!userId) throw new TRPCError({ code: 'UNAUTHORIZED' });
 
@@ -50,7 +57,7 @@ export const authedProcedure = logged.use(async ({ ctx, next }) => {
   return next({ ctx: { ...ctx, userId } });
 });
 
-export const adminProcedure = logged.use(async ({ ctx, next }) => {
+export const adminProcedure = logged.meta({ access: 'admin' }).use(async ({ ctx, next }) => {
   const admin = await getAdminSession(ctx.db, ctx.adminToken);
   if (!admin) throw new TRPCError({ code: 'UNAUTHORIZED' });
 
