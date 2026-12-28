@@ -5,16 +5,16 @@ tags: [smoke]
 - runFlow: common/launch.yaml
 - tapOn:
     id: tab-profile
+# Signed in, the account panel pushes the choice below the tab bar.
+- scroll
 - tapOn:
     id: profile-theme-dark
-- stopApp
-- openLink: 'exp://127.0.0.1:8081?__expo_disable_onboarding=1&__expo_disable_fab=1'
-- extendedWaitUntil:
-    visible:
-      id: tab-profile
-    timeout: 60000
+# Restarts the app and keeps what it saved.
+- launchApp
+- runFlow: common/open.yaml
 - tapOn:
     id: tab-profile
+- scroll
 - runFlow:
     file: common/assert-checked.yaml
     env:

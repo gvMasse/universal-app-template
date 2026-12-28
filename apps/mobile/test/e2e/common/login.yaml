@@ -23,11 +23,9 @@ appId: ${APP_ID}
     notVisible:
       id: login-submit
     timeout: 10000
-# iOS may show its own "Save Password?" sheet, which Maestro cannot see; tapping the screen title
-# dismisses it and does nothing otherwise.
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    point: '50%,12%'
+- runFlow:
+    file: dismiss-save-password.yaml
+    env:
+      ID: profile-user
 - assertVisible:
     id: profile-user

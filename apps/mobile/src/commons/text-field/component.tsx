@@ -1,4 +1,5 @@
 import { Text, TextInput, View, type TextInputProps } from 'react-native';
+import { useColors } from '../../hooks/use-colors';
 
 interface Props extends Omit<TextInputProps, 'onChange' | 'value'> {
   label: string;
@@ -8,6 +9,7 @@ interface Props extends Omit<TextInputProps, 'onChange' | 'value'> {
 }
 
 export default function TextField({ label, value, onChange, error, ...input }: Props) {
+  const { muted } = useColors();
   return (
     <View className="gap-1">
       <Text className="text-sm font-semibold text-ink">{label}</Text>
@@ -15,6 +17,7 @@ export default function TextField({ label, value, onChange, error, ...input }: P
         accessibilityLabel={label}
         value={value}
         onChangeText={onChange}
+        placeholderTextColor={muted}
         className={`rounded-2xl border bg-card px-4 py-3 text-base text-ink ${error ? 'border-danger' : 'border-line'}`}
         {...input}
       />

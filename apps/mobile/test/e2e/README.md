@@ -27,3 +27,19 @@ The app id is passed as `APP_ID` because Expo Go uses `host.exp.Exponent` on iOS
 `02-account.yaml` (tag `mail`) signs up, reads the code from Mailpit and deletes the account. It
 needs Mailpit (`bun run db:up`) and the API started with `MAIL_PROVIDER=mailpit`. Skip it with
 `--exclude-tags=mail`.
+
+## When a flow is stuck: look for a popup
+
+Maestro reports "element not found" when something covers the app, so look at the device before
+touching the flow. A failed run also keeps a screenshot in `~/.maestro/tests`.
+
+| Popup                                                                                              | Where          | What to do                                                                                                    |
+| -------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------- |
+| Expo Go developer menu or intro sheet, after an install or a cleared state                         | Mostly Android | `common/open.yaml` closes it                                                                                  |
+| "Save Password?", after a sign-in or sign-up                                                       | iOS            | `common/dismiss-save-password.yaml` taps "Not Now". Maestro cannot see this sheet                             |
+| "Use Strong Password?", over the keyboard                                                          | iOS            | `02-account.yaml` closes it                                                                                   |
+| A dialog of the emulator itself or of the system ("isn't responding", a permission, a first start) | Emulator start | Accept it by hand, then cold boot (`emulator -avd <name> -no-snapshot`) and run again to see if it comes back |
+
+Capture the screen with `adb exec-out screencap -p > screen.png` or
+`xcrun simctl io booted screenshot screen.png`. A dialog drawn by the emulator's own window is not in
+the capture: look at the window.
