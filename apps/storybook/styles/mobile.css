@@ -1,2 +1,3 @@
 @import '../../mobile/src/global.css';
+@import '../../../packages/theme/scheme.css';
 @source '../../mobile/src';

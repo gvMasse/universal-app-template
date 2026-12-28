@@ -6,7 +6,7 @@ export default function Landing() {
     <div className="flex flex-1 flex-col">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5">
         <span className="text-xl font-extrabold text-primary">App</span>
-        <Link href="/items" className="rounded-full bg-primary px-4 py-2 text-sm text-white">
+        <Link href="/items" className="rounded-full bg-primary px-4 py-2 text-sm text-on-primary">
           Open the app
         </Link>
       </header>
@@ -30,7 +30,6 @@ export default function Landing() {
           ))}
         </section>
       </main>
-      <footer className="px-4 py-6 text-center text-sm text-muted">Fake data only.</footer>
     </div>
   );
 }

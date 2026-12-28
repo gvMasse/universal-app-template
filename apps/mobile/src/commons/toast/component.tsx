@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import Animated, { FadeInUp, FadeOutDown, LinearTransition } from 'react-native-reanimated';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@app/theme';
+import { useColors } from '../../hooks/use-colors';
 import type { Toast as ToastData } from '../../utils/toast-queue';
 import { s, TONE } from './style';
 
@@ -21,6 +21,7 @@ function useAutoDismiss({ id, duration }: ToastData, onDismiss: (id: number) => 
 
 export default function Toast({ toast, onDismiss }: Props) {
   const { t } = useTranslation();
+  const colors = useColors();
   const { id, tone, message, action } = toast;
   useAutoDismiss(toast, onDismiss);
 
@@ -37,7 +38,7 @@ export default function Toast({ toast, onDismiss }: Props) {
         testID={`toast-${tone}`}
         className={s.container(tone)}
       >
-        <Ionicons name={TONE[tone].icon} size={22} color={TONE[tone].color} />
+        <Ionicons name={TONE[tone].icon} size={22} color={colors[TONE[tone].color]} />
         <Text className={s.message}>{message}</Text>
         {action ? (
           <Pressable accessibilityRole="button" onPress={runAction} testID="toast-action">
@@ -52,7 +53,7 @@ export default function Toast({ toast, onDismiss }: Props) {
           className={s.dismiss}
           testID="toast-dismiss"
         >
-          <Ionicons name="close" size={18} color={COLORS.muted} />
+          <Ionicons name="close" size={18} color={colors.muted} />
         </Pressable>
       </View>
     </Animated.View>

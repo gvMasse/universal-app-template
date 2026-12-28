@@ -1,6 +1,9 @@
 import type { ReactElement, ReactNode } from 'react';
 import { ScrollView, View, type RefreshControlProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { withUniwind } from 'uniwind';
+
+const SafeArea = withUniwind(SafeAreaView);
 
 interface Props {
   children: ReactNode;
@@ -16,7 +19,7 @@ export default function Screen({
   edges = ['top']
 }: Props) {
   return (
-    <SafeAreaView edges={edges} className="flex-1 bg-surface">
+    <SafeArea edges={edges} className="flex-1 bg-surface">
       {scroll ? (
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -28,6 +31,6 @@ export default function Screen({
       ) : (
         <View className="flex-1">{children}</View>
       )}
-    </SafeAreaView>
+    </SafeArea>
   );
 }

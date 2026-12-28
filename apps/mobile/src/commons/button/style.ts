@@ -1,23 +1,23 @@
-import { COLORS } from '@app/theme';
+import type { ColorName } from '@app/theme';
 
 export type Variant = 'primary' | 'secondary' | 'ghost';
 
 export const CONTAINER: Record<Variant, string> = {
   primary: 'bg-primary',
-  secondary: 'bg-white border border-line',
+  secondary: 'bg-card border border-line',
   ghost: 'bg-transparent'
 };
 
 export const LABEL: Record<Variant, string> = {
-  primary: 'text-white',
+  primary: 'text-on-primary',
   secondary: 'text-ink',
   ghost: 'text-primary'
 };
 
-export const ICON_COLOR: Record<Variant, string> = {
-  primary: 'white',
-  secondary: COLORS.primary,
-  ghost: COLORS.primary
+export const ICON_COLOR: Record<Variant, ColorName> = {
+  primary: 'on-primary',
+  secondary: 'primary',
+  ghost: 'primary'
 };
 
 export const BASE = 'flex-row items-center justify-center gap-2 rounded-full px-5 py-3';

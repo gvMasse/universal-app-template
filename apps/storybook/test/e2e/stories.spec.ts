@@ -6,8 +6,10 @@ interface Entry {
 }
 
 const PRIMARY = 'rgb(37, 99, 235)';
+const PRIMARY_DARK = 'rgb(96, 165, 250)';
 
-const openStory = (page: Page, id: string) => page.goto(`/iframe.html?id=${id}&viewMode=story`);
+const openStory = (page: Page, id: string, scheme = 'light') =>
+  page.goto(`/iframe.html?id=${id}&viewMode=story&globals=scheme:${scheme}`);
 
 test('every story renders', async ({ page, request }) => {
   const index: { entries: Record<string, Entry> } = await (await request.get('/index.json')).json();
@@ -36,4 +38,16 @@ test('stories get the styles of their own app', async ({ page }) => {
 
   await openStory(page, 'desktop-item-row--default');
   await expect(page.getByRole('button')).toHaveCSS('color', 'rgb(220, 38, 38)');
+});
+
+test('the scheme switch turns every app dark', async ({ page }) => {
+  await openStory(page, 'web-sign-in-form--default', 'dark');
+  const signIn = page.getByRole('button', { name: 'Sign in' });
+  await expect(signIn).toHaveCSS('background-color', PRIMARY_DARK);
+
+  await openStory(page, 'mobile-button--secondary', 'dark');
+  await expect(page.getByRole('button')).toHaveCSS('background-color', 'rgb(31, 41, 55)');
+
+  await openStory(page, 'desktop-item-row--default', 'dark');
+  await expect(page.getByRole('button')).toHaveCSS('color', 'rgb(248, 113, 113)');
 });

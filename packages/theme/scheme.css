@@ -1,0 +1,8 @@
+/* Rules, not an inline style: the CSS build turns light-dark() into variables that rules set. */
+:root[data-scheme='light'] {
+  color-scheme: light;
+}
+
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+}

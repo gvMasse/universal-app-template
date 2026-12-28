@@ -49,6 +49,9 @@ describe('renderer', () => {
   });
 
   it('maps the shared theme to CSS variables', () => {
-    expect(getThemeVariables()['--color-primary']).toBe(COLORS.primary);
+    const { light, dark } = COLORS;
+    expect(getThemeVariables()['--color-primary']).toBe(
+      `light-dark(${light.primary}, ${dark.primary})`
+    );
   });
 });

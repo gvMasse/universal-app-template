@@ -1,8 +1,13 @@
 @import 'tailwindcss';
 @import '../../../../packages/theme/theme.css';
+@import '../../../../packages/theme/scheme.css';
+
+:root {
+  color-scheme: light dark;
+}
 
 body {
-  background: #ffffff;
+  background: var(--color-page);
   color: var(--color-ink);
   font-family:
     ui-sans-serif,

@@ -1,8 +1,10 @@
 import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { join } from 'node:path';
 import { z } from 'zod';
+import { toThemeChoice } from '@app/theme';
 import { CHANNELS } from '../shared/bridge';
 import { readToken, writeToken } from './session';
+import { applyTheme, readTheme, writeTheme } from './theme';
 import { getWindowOptions, isExternalUrl } from './window';
 
 function createWindow() {
@@ -24,8 +26,11 @@ ipcMain.handle(CHANNELS.readToken, () => readToken());
 ipcMain.handle(CHANNELS.writeToken, (_, token: unknown) =>
   writeToken(z.string().nullable().parse(token))
 );
+ipcMain.handle(CHANNELS.readTheme, () => readTheme());
+ipcMain.handle(CHANNELS.writeTheme, (_, choice: unknown) => writeTheme(toThemeChoice(choice)));
 
 void app.whenReady().then(() => {
+  applyTheme(readTheme());
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

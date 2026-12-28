@@ -63,7 +63,7 @@ export default function AdminLogin() {
   const [state, action, pending] = useActionState(login, initial);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 text-slate-900 scheme-light">
       <form
         action={action}
         className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200"

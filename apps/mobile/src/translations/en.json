@@ -49,6 +49,7 @@
   "profile": {
     "title": "Profile",
     "language": "App language",
+    "appearance": "Appearance",
     "account": "My account",
     "logout": "Sign out",
     "login": "Sign in",
@@ -66,6 +67,11 @@
   "languages": {
     "fr": "Français",
     "en": "English"
+  },
+  "themes": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
   },
   "errors": {
     "network": "Can't reach the server. Check your connection.",

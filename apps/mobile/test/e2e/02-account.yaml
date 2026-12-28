@@ -42,9 +42,15 @@ tags: [mail]
 - tapOn:
     id: register-submit
 - extendedWaitUntil:
-    visible:
-      id: verify-code
+    notVisible:
+      id: register-submit
     timeout: 10000
+- runFlow:
+    file: common/dismiss-save-password.yaml
+    env:
+      ID: verify-code
+- assertVisible:
+    id: verify-code
 - runScript: scripts/read-code.js
 - tapOn:
     id: verify-code

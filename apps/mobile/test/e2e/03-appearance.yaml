@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: Choose dark, restart, then go back to the setting of the device
+tags: [smoke]
+---
+- runFlow: common/launch.yaml
+- tapOn:
+    id: tab-profile
+# Signed in, the account panel pushes the choice below the tab bar.
+- scroll
+- tapOn:
+    id: profile-theme-dark
+# Restarts the app and keeps what it saved.
+- launchApp
+- runFlow: common/open.yaml
+- tapOn:
+    id: tab-profile
+- scroll
+- runFlow:
+    file: common/assert-checked.yaml
+    env:
+      ID: profile-theme-dark
+- tapOn:
+    id: profile-theme-system
+- runFlow:
+    file: common/assert-checked.yaml
+    env:
+      ID: profile-theme-system
