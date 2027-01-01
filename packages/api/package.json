@@ -19,7 +19,7 @@
     "@trpc/client": "~11.37.2",
     "@trpc/server": "~11.37.2",
     "drizzle-orm": "~0.45.4",
-    "postgres": "~4.3.0",
+    "postgres": "~4.4.0",
     "superjson": "~2.2.7",
     "zod": "~4.6.7"
   },
